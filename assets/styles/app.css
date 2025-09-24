@@ -1,0 +1,225 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8f0;
+    color: #333;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 80px 1fr 300px;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    background: #ffedd5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0;
+}
+.sidebar .logo {
+    font-size: 2rem;
+}
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+}
+.sidebar nav li {
+    margin: 1.5rem 0;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.sidebar nav li.active {
+    color: #ff0000;
+}
+
+/* Main Section */
+.main {
+    padding: 2rem;
+}
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar input {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+
+/* Banner */
+.banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffe5b4;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+.banner h3 {
+    margin: 0;
+}
+.banner button {
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Categories */
+.categories {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.category {
+    background: #f4f4f4;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.category.active {
+    background: #ff0000;
+    color: white;
+}
+
+/* Products */
+.products {
+    display: flex;
+    gap: 1.5rem;
+}
+.product {
+    background: white;
+    padding: 1rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.product img {
+    width: 100px;
+}
+.product button {
+    background: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+/* Orders */
+.orders {
+    background: #fef3c7;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.orders .card {
+    background: #ff0000;
+    color: white;
+    padding: 1rem;
+    border-radius: 15px;
+    text-align: center;
+}
+.orders ul {
+    list-style: none;
+    padding: 0;
+}
+.orders li {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.5rem 0;
+}
+.checkout {
+    background: #ff0000;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.settings-page {
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+}
+
+.settings-page h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.settings-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+
+.settings-section:hover {
+    transform: translateY(-3px);
+}
+
+.settings-section h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.settings-section p {
+    margin-bottom: 1rem;
+    color: #555;
+}
+
+.settings-section button {
+    padding: 0.5rem 1rem;
+    background: #ff9800;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.settings-section button:hover {
+    background: #e68900;
+}
+
+.settings-section button.danger {
+    background: #e53935;
+}
+
+.settings-section button.danger:hover {
+    background: #c62828;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #2196f3;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: background 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #1976d2;
+}
