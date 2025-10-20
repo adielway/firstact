@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Management{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width:800px; margin:50px auto; background:#fff8e6; padding:25px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h1 style="text-align:center; color:#ff0000;">👥 User Management</h1>
+
+    <table class="table" style="width:100%; margin-top:20px;">
+        <thead>
+            <tr style="background:#ff0000; color:white;">
+                <th>ID</th>
+                <th>Email</th>
+                <th>Nickname</th>
+                <th>Roles</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.nickname }}</td>
+                <td>{{ user.roles|join(', ') }}</td>
+                <td>
+                    <a href="{{ path('app_user_show', {'id': user.id}) }}" style="color:#ff0000; text-decoration:none;">👁️ View</a> |
+                    <a href="{{ path('app_user_edit', {'id': user.id}) }}" style="color:#ff0000; text-decoration:none;">✏️ Edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5" style="text-align:center; color:#999;">No users found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{{ path('app_user_new') }}" style="background:#ff0000; color:#fff; padding:10px 20px; border-radius:6px; text-decoration:none;">➕ Add New User</a>
+    </div>
+</div>
+{% endblock %}

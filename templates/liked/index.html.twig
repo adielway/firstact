@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liked Foods - Go Baker's Choice{% endblock %}
+
+{% block stylesheets %}
+<style>
+body {
+    background-color: #fff8e6;
+    font-family: 'Poppins', sans-serif;
+}
+
+.liked-container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #e63946;
+    margin-bottom: 20px;
+}
+
+.liked-list {
+    list-style: none;
+    padding: 0;
+}
+
+.liked-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.btn {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #c92a3a;
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="liked-container">
+    <h2>❤️ Your Liked Foods</h2>
+    <ul class="liked-list" id="likedItems"></ul>
+    <a href="{{ path('app_dashboard') }}" class="btn" style="background-color:#6c757d;">⬅ Back</a>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const likedFoods = JSON.parse(localStorage.getItem('likedFoods')) || {};
+    const likedList = document.getElementById('likedItems');
+    likedList.innerHTML = '';
+
+    for (let food in likedFoods) {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${food}</span> <button class="btn" onclick="removeLiked('${food}')">Remove</button>`;
+        likedList.appendChild(li);
+    }
+});
+
+function removeLiked(food) {
+    const likedFoods = JSON.parse(localStorage.getItem('likedFoods')) || {};
+    delete likedFoods[food];
+    localStorage.setItem('likedFoods', JSON.stringify(likedFoods));
+    location.reload();
+}
+</script>
+{% endblock %}

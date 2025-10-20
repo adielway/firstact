@@ -11,8 +11,8 @@
         <nav>
             <ul>
             <li class="active"><a href="{{ path('app_dashboard') }}">🏠</a></li>
-            <li><a href="#">📦</a></li>
-            <li><a href="#">❤️</a></li>
+            <li><a href="{{ path('app_cart') }}">📦</a></li>
+            <li><a href="{{ path('app_liked') }}">❤️</a></li>
             <li><a href="{{ path('app_settings') }}">⚙️</a></li>
             </ul>
         </nav>
@@ -22,15 +22,30 @@
     <section class="main">
         <header class="topbar">
             <h2>Today's Menu 😋</h2>
-            <input type="text" id="searchBar" placeholder="Search by food name...">
+            <input type="text" id="searchBar" placeholder="Search by food name..." style="width: 250px; padding: 8px; border-radius: 8px; border: 1px solid #ccc;">
+
+    {% if app.user %}
+       Welcome, {{ (app.user.nickname ?? app.user.email)|capitalize }}
+        <a href="{{ path('app_logout') }}">
+            <button class="auth-btn">Logout</button>
+        </a>
+    {% else %}
+        <a href="{{ path('app_login') }}">
+            <button class="auth-btn">Sign In / Register</button>
+        </a>
+    {% endif %}
+
+
+
         </header>
 
         <!-- Banner -->
         <div class="banner">
             <div>
-                <h3>Hello Earl,</h3>
-                <p>Get free delivery every ₱300 purchase</p>
-                <button>Learn More</button>
+                <h3>Hello {{ app.user.nickname ?? app.user.email ?? 'Guest' }},</h3>
+<p>Get free delivery every ₱300 purchase</p>
+<button>Learn More</button>
+
             </div>
             <img src="{{ asset('images/MO.png') }}" alt="Delivery" />
         </div>
@@ -38,144 +53,128 @@
         <!-- Categories -->
         <div class="categories">
             <div class="category active" data-category="pizza">Pizza</div>
-            <div class="category" data-category="burger">Burger</div>
-            <div class="category" data-category="hotdog">Hotdog</div>
-            <div class="category" data-category="taco">Taco</div>
             <div class="category" data-category="snack">Snack</div>
             <div class="category" data-category="drink">Drink</div>
         </div>
 
-        <!-- Products: Pizza -->
-        <div class="products category-page" id="pizza" style="display: flex;">
-            <div class="product">
-                <img src="{{ asset('images/pi.png') }}" alt="Mushroom Pizza">
-                <h4 class="product-name">Mushroom Pizza</h4>
-                <p>₱250</p>
-                <button class="add-btn" data-name="Mushroom Pizza" data-price="250">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/pi.png') }}" alt="Italian Pizza">
-                <h4 class="product-name">Italian Pizza</h4>
-                <p>₱300</p>
-                <button class="add-btn" data-name="Italian Pizza" data-price="300">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/pi.png') }}" alt="Sausage Pizza">
-                <h4 class="product-name">Sausage Pizza</h4>
-                <p>₱240</p>
-                <button class="add-btn" data-name="Sausage Pizza" data-price="240">+</button>
-            </div>
-        </div>
+      <!-- Products: Pizza -->
+<div class="products category-page" id="pizza" style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for pizza in [
+        {'name': 'Mushroom Pizza', 'price': 250},
+        {'name': 'Italian Pizza', 'price': 300},
+        {'name': 'Sausage Pizza', 'price': 240}
+    ] %}
+        <div class="product" style="position: relative; background: #fff8e6; padding: 15px; border-radius: 12px; text-align: center; width: 200px;">
 
-        <!-- Products: Burger -->
-        <div class="products category-page" id="burger" style="display: none;">
-            <div class="product">
-                <img src="{{ asset('images/bur.png') }}" alt="Classic Burger">
-                <h4 class="product-name">Classic Burger</h4>
-                <p>₱180</p>
-                <button class="add-btn" data-name="Classic Burger" data-price="180">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/bur.png') }}" alt="Cheese Burger">
-                <h4 class="product-name">Cheese Burger</h4>
-                <p>₱200</p>
-                <button class="add-btn" data-name="Cheese Burger" data-price="200">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/bur.png') }}" alt="Double Patty Burger">
-                <h4 class="product-name">Double Patty Burger</h4>
-                <p>₱250</p>
-                <button class="add-btn" data-name="Double Patty Burger" data-price="250">+</button>
-            </div>
-        </div>
+            <button class="heart-btn" data-name="{{ pizza.name }}" 
+                style="position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 20px; cursor: pointer; color: #bbb;">
+                ❤️
+            </button>
 
-        <!-- Products: Hotdog -->
-        <div class="products category-page" id="hotdog" style="display: none;">
-            <div class="product">
-                <img src="{{ asset('images/hot.png') }}" alt="Classic Hotdog">
-                <h4 class="product-name">Classic Hotdog</h4>
-                <p>₱120</p>
-                <button class="add-btn" data-name="Classic Hotdog" data-price="120">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/hot.png') }}" alt="Cheese Hotdog">
-                <h4 class="product-name">Cheese Hotdog</h4>
-                <p>₱140</p>
-                <button class="add-btn" data-name="Cheese Hotdog" data-price="140">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/hot.png') }}" alt="Bacon Hotdog">
-                <h4 class="product-name">Bacon Hotdog</h4>
-                <p>₱160</p>
-                <button class="add-btn" data-name="Bacon Hotdog" data-price="160">+</button>
-            </div>
-        </div>
+            <img src="{{ asset('images/pi.png') }}" alt="{{ pizza.name }}" style="width:100%; border-radius: 10px;">
+            <h4 class="product-name">{{ pizza.name }}</h4>
+            <p>₱{{ pizza.price }}</p>
 
-        <!-- Products: Taco -->
-        <div class="products category-page" id="taco" style="display: none;">
-            <div class="product">
-                <img src="{{ asset('images/tac.png') }}" alt="Beef Taco">
-                <h4 class="product-name">Beef Taco</h4>
-                <p>₱150</p>
-                <button class="add-btn" data-name="Beef Taco" data-price="150">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/tac.png') }}" alt="Chicken Taco">
-                <h4 class="product-name">Chicken Taco</h4>
-                <p>₱160</p>
-                <button class="add-btn" data-name="Chicken Taco" data-price="160">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/tac.png') }}" alt="Veggie Taco">
-                <h4 class="product-name">Veggie Taco</h4>
-                <p>₱140</p>
-                <button class="add-btn" data-name="Vegiie Taco" data-price="140">+</button>
+            <div style="display: flex; justify-content: center; gap: 8px; margin-top: 10px;">
+                <button class="add-btn" data-name="{{ pizza.name }}" data-price="{{ pizza.price }}"
+                    style="background-color:#ff0000; color:white; border:none; border-radius:6px; padding:6px 10px; cursor:pointer;">
+                    +
+                </button>
+                <button class="customize-btn" data-name="{{ pizza.name }}" data-price="{{ pizza.price }}"
+                    style="background-color:#ff0000; color:white; border:none; border-radius:6px; padding:6px 4px; cursor:pointer;">
+                    ⚙️
+                </button>
             </div>
         </div>
+    {% endfor %}
+</div>
 
-        <!-- Products: Snack -->
-        <div class="products category-page" id="snack" style="display: none;">
-            <div class="product">
-                <img src="{{ asset('images/fri.png') }}" alt="French Fries">
-                <h4 class="product-name">French Fries</h4>
-                <p>₱100</p>
-                <button class="add-btn" data-name="French Fries" data-price="100">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/nac.png') }}" alt="Nachos">
-                <h4 class="product-name">Nachos</h4>
-                <p>₱130</p>
-                <button class="add-btn" data-name="Nachos" data-price="130">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/ring.png') }}" alt="Onion Rings">
-                <h4 class="product-name">Onion Rings</h4>
-                <p class="product-name">₱120</p>
-                <button class="add-btn" data-name="Onion Rings" data-price="120">+</button>
-            </div>
-        </div>
 
-        <!-- Products: Drink -->
-        <div class="products category-page" id="drink" style="display: none;">
-            <div class="product">
-                <img src="{{ asset('images/co.png') }}" alt="Coke">
-                <h4 class="product-name">Coke</h4>
-                <p>₱80</p>
-                <button class="add-btn" data-name="Coke" data-price="80">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/te.png') }}" alt="Iced Tea">
-                <h4 class="product-name">Iced Tea</h4>
-                <p class="product-name">₱60</p>
-                <button class="add-btn" data-name="Iced Tea" data-price="60">+</button>
-            </div>
-            <div class="product">
-                <img src="{{ asset('images/sha.png') }}" alt="Milkshake">
-                <h4 class="product-name">Milkshake</h4>
-                <p class="product-name">₱100</p>
-                <button class="add-btn" data-name="Milkshake" data-price="100">+</button>
+
+<!-- Customize Pizza Modal -->
+<div id="customizeModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+    <div style="background:#fff8e6; padding:20px; border-radius:12px; width:300px; text-align:center;">
+        <h3 id="pizzaName">Customize Pizza</h3>
+
+        <label>Choose Size:</label>
+        <select id="pizzaSize" style="margin:10px; padding:5px;">
+            <option value="Small">Small (+₱0)</option>
+            <option value="Medium">Medium (+₱50)</option>
+            <option value="Large">Large (+₱100)</option>
+            <option value="Extra Large">Extra Large (+₱150)</option>
+            <option value="Barkada">Barkada (+₱200)</option>
+        </select>
+
+        <label><br>Extra Toppings (+₱50 each):</label><br>
+        <input type="checkbox" value="Cheese"> Cheese
+        <input type="checkbox" value="Mushrooms"> Mushrooms
+        <input type="checkbox" value="Pepperoni"> Pepperoni
+
+        <div style="margin-top:15px;">
+            <button id="saveCustomization" style="background:#ff0000; color:#fff; padding:8px 12px; border:none; border-radius:8px;">Add to Cart</button>
+            <button id="closeModal" style="background:#ccc; padding:8px 12px; border:none; border-radius:8px;">Cancel</button>
+        </div>
+    </div>
+</div>
+
+       <!-- Products: Snack -->
+<div class="products category-page" id="snack" style="display: none; flex-wrap: wrap; gap: 20px;">
+    {% for snack in [
+        {'name': 'French Fries', 'price': 100, 'img': 'images/fri.png'},
+        {'name': 'Nachos', 'price': 130, 'img': 'images/nac.png'},
+        {'name': 'Onion Rings', 'price': 120, 'img': 'images/ring.png'}
+    ] %}
+        <div class="product" style="position: relative; background: #fff8e6; padding: 15px; border-radius: 12px; text-align: center; width: 200px;">
+            <!-- ❤️ Heart Button -->
+            <button class="heart-btn" data-name="{{ snack.name }}" 
+                style="position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 20px; cursor: pointer; color: #bbb;">
+                ❤️
+            </button>
+
+            <img src="{{ asset(snack.img) }}" alt="{{ snack.name }}" style="width:100%; border-radius: 10px;">
+            <h4 class="product-name">{{ snack.name }}</h4>
+            <p>₱{{ snack.price }}</p>
+
+            <div style="display: flex; justify-content: center; gap: 8px; margin-top: 10px;">
+                <button class="add-btn" data-name="{{ snack.name }}" data-price="{{ snack.price }}"
+                    style="background-color:#ff0000; color:white; border:none; border-radius:6px; padding:6px 10px; cursor:pointer;">
+                    +
+                </button>
             </div>
         </div>
+    {% endfor %}
+</div>
+
+
+     <!-- Products: Drink -->
+<div class="products category-page" id="drink" style="display: none; flex-wrap: wrap; gap: 20px;">
+    {% for drink in [
+        {'name': 'Coke', 'price': 80, 'img': 'images/co.png'},
+        {'name': 'Iced Tea', 'price': 60, 'img': 'images/te.png'},
+        {'name': 'Milkshake', 'price': 100, 'img': 'images/sha.png'}
+    ] %}
+        <div class="product" style="position: relative; background: #fff8e6; padding: 15px; border-radius: 12px; text-align: center; width: 200px;">
+            <!-- ❤️ Heart Button -->
+            <button class="heart-btn" data-name="{{ drink.name }}" 
+                style="position: absolute; top: 8px; right: 8px; background: none; border: none; font-size: 20px; cursor: pointer; color: #bbb;">
+                ❤️
+            </button>
+
+            <img src="{{ asset(drink.img) }}" alt="{{ drink.name }}" style="width:100%; border-radius: 10px;">
+            <h4 class="product-name">{{ drink.name }}</h4>
+            <p>₱{{ drink.price }}</p>
+
+            <div style="display: flex; justify-content: center; gap: 8px; margin-top: 10px;">
+                <button class="add-btn" data-name="{{ drink.name }}" data-price="{{ drink.price }}"
+                    style="background-color:#ff0000; color:white; border:none; border-radius:6px; padding:6px 10px; cursor:pointer;">
+                    +
+                </button>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
         <!-- Settings Page -->
 <div class="settings-page" id="settings" style="display: none;">
     <h2>⚙️ Settings</h2>
@@ -191,15 +190,17 @@
     <aside class="orders">
     <div class="card">
         <h3>💳 GO Card</h3>
-        <p id="balance">₱1560.00</p>
-        <small>Earl Academia</small>
+<p id="balance">₱1560.00</p>
+<small>{{ app.user.nickname ?? app.user.email ?? 'Guest User' }}</small>
+
     </div>
     <h3>Order Menu</h3>
     <ul id="orderList">
         <!-- Items will be added here dynamically -->
     </ul>
     <h4>Total: <span id="orderTotal">₱0</span></h4>
-    <button class="checkout">Checkout</button>
+    <a href="{{ path('app_checkout') }}" class="btn-checkout">Proceed to Checkout</a>
+
 </aside>
 
 
@@ -242,73 +243,201 @@ document.addEventListener('DOMContentLoaded', function () {
     const orderList = document.getElementById('orderList');
     const orderTotal = document.getElementById('orderTotal');
 
-    let cart = {}; // store items as { name: { price: 250, qty: 2 } }
+    // ✅ Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || {};
 
-    // Handle add button clicks
+    renderCart();
+
+    // Add button (quick add)
     document.querySelectorAll('.add-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const name = btn.getAttribute('data-name');
             const price = parseFloat(btn.getAttribute('data-price'));
-
-            // If item already in cart, increase qty
-            if (cart[name]) {
-                cart[name].qty += 1;
-            } else {
-                cart[name] = { price: price, qty: 1 };
-            }
-
-            renderCart();
+            addToCart(name, price);
         });
     });
 
-    // Render cart to the order menu
+    // Customize modal elements
+    const modal = document.getElementById('customizeModal');
+    const pizzaNameEl = document.getElementById('pizzaName');
+    const pizzaSizeEl = document.getElementById('pizzaSize');
+    const saveCustomization = document.getElementById('saveCustomization');
+    const closeModal = document.getElementById('closeModal');
+    const previewPrice = document.getElementById('previewPrice');
+
+    let selectedPizza = { name: '', basePrice: 0 };
+
+    // Open modal
+    document.querySelectorAll('.customize-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedPizza.name = btn.dataset.name;
+            selectedPizza.basePrice = parseFloat(btn.dataset.price);
+            pizzaNameEl.textContent = `Customize ${selectedPizza.name}`;
+            modal.style.display = 'flex';
+            updatePreview(); // initialize
+        });
+    });
+
+    // Close modal
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    // Update preview dynamically
+    function updatePreview() {
+        const size = pizzaSizeEl.value;
+        let sizePrice = 0;
+        if (size === 'Medium') sizePrice = 50;
+        else if (size === 'Large') sizePrice = 100;
+        else if (size === 'Extra Large') sizePrice = 150;
+        else if (size === 'Barkada') sizePrice = 200;
+
+        const toppings = modal.querySelectorAll('input[type="checkbox"]:checked');
+        let toppingsPrice = toppings.length * 50;
+
+        const total = selectedPizza.basePrice + sizePrice + toppingsPrice;
+        previewPrice.textContent = `Total: ₱${total}`;
+    }
+
+    // Listen for size/topping changes
+    pizzaSizeEl.addEventListener('change', updatePreview);
+    modal.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', updatePreview);
+    });
+
+    // Add customized pizza
+    saveCustomization.addEventListener('click', () => {
+        const size = pizzaSizeEl.value;
+        let sizePrice = 0;
+        if (size === 'Medium') sizePrice = 50;
+        else if (size === 'Large') sizePrice = 100;
+        else if (size === 'Extra Large') sizePrice = 150;
+        else if (size === 'Barkada') sizePrice = 200;
+
+        const toppingCheckboxes = modal.querySelectorAll('input[type="checkbox"]:checked');
+        let toppings = [];
+        let toppingsPrice = 0;
+        toppingCheckboxes.forEach(t => {
+            toppings.push(t.value);
+            toppingsPrice += 50;
+        });
+
+        const fullName = `${selectedPizza.name} (${size}${toppings.length ? ' + ' + toppings.join(', ') : ''})`;
+        const totalPrice = selectedPizza.basePrice + sizePrice + toppingsPrice;
+
+        addToCart(fullName, totalPrice);
+
+        // Reset and close modal
+        pizzaSizeEl.value = 'Small';
+        modal.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        modal.style.display = 'none';
+    });
+
+    // ✅ Core add function with persistence
+    function addToCart(name, price) {
+        if (cart[name]) cart[name].qty++;
+        else cart[name] = { price, qty: 1 };
+
+        // ✅ Save to localStorage after every change
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        renderCart();
+    }
+
+    // ✅ Render cart list (and save every time)
     function renderCart() {
-        orderList.innerHTML = ''; // clear before re-render
+        orderList.innerHTML = '';
         let total = 0;
 
         for (let item in cart) {
-            let li = document.createElement('li');
-            let itemTotal = cart[item].price * cart[item].qty;
+            const li = document.createElement('li');
+            const itemTotal = cart[item].price * cart[item].qty;
             total += itemTotal;
 
-            // Item name and quantity
-            let text = document.createElement('span');
-            text.textContent = `${item} (x${cart[item].qty}) `;
-            li.appendChild(text);
+            li.innerHTML = `
+                <span>${item} (x${cart[item].qty})</span>
+                <span style="margin-left:10px;">₱${itemTotal}</span>
+            `;
 
-            // Price
-            let priceSpan = document.createElement('span');
-            priceSpan.textContent = `₱${itemTotal}`;
-            priceSpan.style.marginLeft = "10px";
-            li.appendChild(priceSpan);
-
-            // Remove button
-            let removeBtn = document.createElement('button');
-            removeBtn.textContent = "–";
-            removeBtn.style.marginLeft = "10px";
-            removeBtn.style.cursor = "pointer";
-            removeBtn.style.backgroundColor = "red";
-            removeBtn.style.color = "white";
-            removeBtn.style.border = "none";
-            removeBtn.style.borderRadius = "4px";
-            removeBtn.style.padding = "2px 8px";
+            const removeBtn = document.createElement('button');
+            removeBtn.textContent = '–';
+            removeBtn.style.backgroundColor = '#ff0000';
+            removeBtn.style.color = '#fff';
+            removeBtn.style.border = 'none';
+            removeBtn.style.borderRadius = '4px';
+            removeBtn.style.padding = '2px 8px';
+            removeBtn.style.marginLeft = '10px';
+            removeBtn.style.cursor = 'pointer';
 
             removeBtn.addEventListener('click', () => {
-                cart[item].qty -= 1;
-                if (cart[item].qty <= 0) {
-                    delete cart[item]; // remove from cart
-                }
+                cart[item].qty--;
+                if (cart[item].qty <= 0) delete cart[item];
+                localStorage.setItem('cart', JSON.stringify(cart));
                 renderCart();
             });
 
             li.appendChild(removeBtn);
-
             orderList.appendChild(li);
         }
 
         orderTotal.textContent = `₱${total}`;
+
+        // ✅ Update localStorage total always
+        localStorage.setItem('cart', JSON.stringify(cart));
     }
-    
+
+    // Close modal when clicking outside
+    modal.addEventListener('click', e => {
+        if (e.target === modal) modal.style.display = 'none';
+    });
+});
+</script>
+
+<script>
+    const modal = document.getElementById('customizeModal');
+    const pizzaName = document.getElementById('pizzaName');
+    const closeModal = document.getElementById('closeModal');
+    const customizeBtns = document.querySelectorAll('.customize-btn');
+
+    customizeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            pizzaName.textContent = btn.dataset.name;
+            modal.style.display = 'flex';
+        });
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+    });
+
+    // Optional: handle "Add to Cart" with customization
+    document.getElementById('saveCustomization').addEventListener('click', () => {
+        alert("Your customized pizza has been added!");
+        modal.style.display = 'none';
+    });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let likedFoods = JSON.parse(localStorage.getItem('likedFoods')) || {};
+
+    document.querySelectorAll('.heart-btn').forEach(btn => {
+        const foodName = btn.dataset.name;
+
+        // Highlight if already liked
+        if (likedFoods[foodName]) btn.style.color = 'red';
+
+        btn.addEventListener('click', () => {
+            if (likedFoods[foodName]) {
+                delete likedFoods[foodName];
+                btn.style.color = '#bbb';
+            } else {
+                likedFoods[foodName] = true;
+                btn.style.color = 'red';
+            }
+            localStorage.setItem('likedFoods', JSON.stringify(likedFoods));
+        });
+    });
 });
 </script>
 

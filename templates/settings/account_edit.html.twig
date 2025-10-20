@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Account - Go Baker's Choice{% endblock %}
+
+{% block body %}
+<div class="account-page">
+    <div class="account-container">
+        <h2>👤 Manage Account</h2>
+
+        {% for message in app.flashes('success') %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+
+        {{ form_start(accountForm) }}
+            <div class="form-group">
+                {{ form_row(accountForm.nickname) }}
+                {{ form_row(accountForm.email) }}
+                {{ form_row(accountForm.plainPassword) }}
+            </div>
+
+            <div class="form-actions">
+                {{ form_row(accountForm.save) }}
+            </div>
+        {{ form_end(accountForm) }}
+
+        <a href="{{ path('app_dashboard') }}" class="back-btn">⬅ Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    // Auto-hide flash message after 3 seconds
+    setTimeout(() => {
+        const flash = document.querySelector('.flash-message');
+        if (flash) {
+            flash.style.transition = 'opacity 0.5s';
+            flash.style.opacity = '0';
+            setTimeout(() => flash.remove(), 500);
+        }
+    }, 3000);
+</script>
+{% endblock %}

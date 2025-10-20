@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Details - Go Baker's Choice{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width:700px; margin:50px auto; background:#fff8e6; padding:30px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h1 style="text-align:center; color:#ff0000;">👤 User Details</h1>
+
+    <table style="width:100%; margin-top:25px; border-collapse:collapse;">
+        <tbody>
+            <tr><th style="text-align:left; padding:10px; color:#ff0000;">ID</th><td>{{ user.id }}</td></tr>
+            <tr><th style="text-align:left; padding:10px; color:#ff0000;">Email</th><td>{{ user.email }}</td></tr>
+            <tr><th style="text-align:left; padding:10px; color:#ff0000;">Roles</th><td>{{ user.roles ? user.roles|join(', ') : '' }}</td></tr>
+            <tr><th style="text-align:left; padding:10px; color:#ff0000;">Password</th><td>{{ user.password }}</td></tr>
+            <tr><th style="text-align:left; padding:10px; color:#ff0000;">Nickname</th><td>{{ user.nickname }}</td></tr>
+        </tbody>
+    </table>
+
+    <div style="display:flex; justify-content:space-between; margin-top:30px;">
+        <a href="{{ path('app_user_index') }}" style="background:#6c757d; color:#fff; text-decoration:none; padding:10px 20px; border-radius:8px;">⬅ Back to List</a>
+        <a href="{{ path('app_user_edit', {'id': user.id}) }}" style="background:#ff0000; color:#fff; text-decoration:none; padding:10px 20px; border-radius:8px;">✏️ Edit</a>
+    </div>
+
+    <div style="text-align:right; margin-top:15px;">
+        {{ include('user/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

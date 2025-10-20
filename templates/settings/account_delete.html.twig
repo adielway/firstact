@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Delete Account - Go Baker's Choice{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width:600px; margin:50px auto; background:#fff8e6; padding:30px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:center;">
+    <h1 style="color:#ff0000;">⚠️ Delete Account</h1>
+    <p style="margin-top:15px; font-size:16px; color:#333;">
+        Are you sure you want to <strong>delete your account permanently</strong>?<br>
+        This action cannot be undone.
+    </p>
+
+    <form method="post" style="margin-top:25px;">
+        <button type="submit" 
+            style="background:#ff0000; color:white; border:none; border-radius:8px; padding:10px 20px; cursor:pointer;">
+            🗑️ Yes, Delete My Account
+        </button>
+        <a href="{{ path('app_settings') }}" 
+            style="background:#6c757d; color:white; text-decoration:none; padding:10px 20px; border-radius:8px; margin-left:10px;">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

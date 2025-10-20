@@ -12,9 +12,11 @@
     </div>
 
     <div class="settings-section">
-        <h3>Account Management</h3>
+        <h3>Manage Account</h3>
         <p>Update your profile, email, or password.</p>
-        <button>Manage Account</button>
+        <a href="{{ path('app_account_edit') }}">
+            <button>Manage Account</button>
+        </a>
     </div>
 
     <div class="settings-section">
@@ -23,10 +25,15 @@
         <button>Manage Payments</button>
     </div>
 
-    <div class="settings-section">
-        <h3>Danger Zone</h3>
-        <p>Delete your account permanently.</p>
+   <div class="settings-section">
+    <h3>Danger Zone</h3>
+    <p>Delete your account permanently.</p>
+    <a href="{{ path('app_account_delete') }}" 
+       onclick="return confirm('⚠️ Are you sure you want to delete your account permanently? This action cannot be undone.');">
         <button class="danger">Delete Account</button>
-    </div>
+    </a>
+</div>
+
+
 </div>
 {% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New User - Go Baker's Choice{% endblock %}
+
+{% block body %}
+<div class="container" style="max-width:600px; margin:50px auto; background:#fff8e6; padding:30px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h1 style="text-align:center; color:#ff0000;">➕ Create New User</h1>
+
+    <div style="margin-top:20px;">
+        {{ include('user/_form.html.twig') }}
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+        <a href="{{ path('app_user_index') }}" style="background:#6c757d; color:#fff; text-decoration:none; padding:10px 20px; border-radius:8px;">⬅ Back to List</a>
+    </div>
+</div>
+{% endblock %}

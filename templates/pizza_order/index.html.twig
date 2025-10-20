@@ -1,0 +1,165 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Pizza Orders - Go Baker's Choice{% endblock %}
+
+{% block stylesheets %}
+<style>
+    body {
+        background-color: #fff8e6;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #e63946;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 25px;
+    }
+
+    th, td {
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+        padding: 12px 8px;
+    }
+
+    th {
+        background-color: #e63946;
+        color: #fff;
+        font-weight: 500;
+    }
+
+    tr:nth-child(even) {
+        background-color: #fff8e6;
+    }
+
+    tr:hover {
+        background-color: #fde5e5;
+        transition: 0.3s;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-primary {
+        background-color: #e63946;
+    }
+
+    .btn-primary:hover {
+        background-color: #c92a3a;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+    }
+
+    .no-records {
+        text-align: center;
+        font-style: italic;
+        color: #666;
+        padding: 20px 0;
+    }
+
+    .actions a {
+        margin: 0 5px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+        color: white;
+        background-color: #e63946;
+    }
+
+    .actions a:hover {
+        background-color: #c92a3a;
+    }
+
+    .top-btns {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .top-btns a {
+        text-decoration: none;
+    }
+
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="top-btns">
+        <h1>Pizza Orders</h1>
+        <a href="{{ path('app_pizza_order_new') }}" class="btn btn-primary">+ New Order</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Address</th>
+                <th>Pizza Type</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Order Time</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for pizza_order in pizza_orders %}
+            <tr>
+                <td>{{ pizza_order.id }}</td>
+                <td>{{ pizza_order.customerName }}</td>
+                <td>{{ pizza_order.address }}</td>
+                <td>{{ pizza_order.pizzaType }}</td>
+                <td>{{ pizza_order.quantity }}</td>
+                <td>{{ pizza_order.status }}</td>
+                <td>{{ pizza_order.orderTime ? pizza_order.orderTime|date('Y-m-d H:i') : '' }}</td>
+                <td class="actions">
+                    <a href="{{ path('app_pizza_order_show', {'id': pizza_order.id}) }}">View</a>
+                    <a href="{{ path('app_pizza_order_edit', {'id': pizza_order.id}) }}">Edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8" class="no-records">No orders found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_dashboard') }}" class="btn btn-secondary">⬅ Back to Dashboard</a>
+</div>
+{% endblock %}
